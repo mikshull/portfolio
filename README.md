@@ -1,2 +1,2 @@
-# portfolio
-portfolio webpage
+# Portfolio
+Portfolio website
