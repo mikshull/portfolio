@@ -40,7 +40,7 @@ a {
   z-index: 20;
   height: var(--header-height);
   border-bottom: 1px solid var(--line);
-  background: rgba(34, 39, 34, 0.92);
+  background: rgba(28, 32, 28, 0.94);
   backdrop-filter: blur(14px);
 }
 
@@ -64,16 +64,12 @@ a {
 }
 
 .brand-mark {
-  display: grid;
   width: 42px;
   height: 42px;
-  place-items: center;
+  display: block;
+  object-fit: cover;
+  object-position: center;
   border-radius: 50%;
-  color: var(--accent-ink);
-  background: var(--accent);
-  font-family: Georgia, serif;
-  font-size: 1.35rem;
-  letter-spacing: 0;
 }
 
 .main-nav {
