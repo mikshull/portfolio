@@ -19,9 +19,10 @@ if (menuToggle && navigation) {
 }
 
 const projectsToggle = document.querySelector(".projects-toggle");
+const projectsSection = projectsToggle?.closest(".projects");
 const hiddenProjects = document.querySelectorAll(".project-card[hidden]");
 
-if (projectsToggle && hiddenProjects.length > 0) {
+if (projectsToggle && projectsSection && hiddenProjects.length > 0) {
   projectsToggle.addEventListener("click", () => {
     const showAll = projectsToggle.getAttribute("aria-expanded") !== "true";
 
@@ -29,6 +30,7 @@ if (projectsToggle && hiddenProjects.length > 0) {
       project.hidden = !showAll;
     });
 
+    projectsSection.classList.toggle("expanded", showAll);
     projectsToggle.setAttribute("aria-expanded", String(showAll));
     projectsToggle.textContent = showAll
       ? "Näytä vähemmän"
