@@ -74,12 +74,15 @@ a {
 
 .main-nav {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  height: 100%;
+  align-items: stretch;
+  gap: 0;
 }
 
 .nav-link {
-  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
   border-radius: 2px;
   color: var(--muted);
   font-size: 0.95rem;
@@ -186,6 +189,7 @@ a {
     right: 16px;
     left: 16px;
     display: none;
+    height: auto;
     align-items: stretch;
     flex-direction: column;
     gap: 4px;
