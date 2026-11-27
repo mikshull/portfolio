@@ -219,6 +219,79 @@ h1 {
   border: 0;
 }
 
+.section-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.projects {
+  padding: 32px 0 96px;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.project-thumbnail {
+  min-height: 200px;
+  background-color: var(--surface-raised);
+  background-position: center;
+  background-size: cover;
+}
+
+.project-copy {
+  padding: 20px 20px 22px;
+}
+
+.project-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.project-copy p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.projects-toggle {
+  display: flex;
+  margin: 32px auto 0;
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -233,6 +306,10 @@ h1 {
   .hero-media {
     width: 100%;
   }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 680px) {
@@ -241,7 +318,8 @@ h1 {
   }
 
   .header-inner,
-  .hero {
+  .hero,
+  .section-shell {
     width: min(100% - 32px, 1180px);
   }
 
@@ -293,6 +371,19 @@ h1 {
   .hero {
     min-height: auto;
     padding: 44px 0 56px;
+  }
+
+  .projects {
+    padding: 24px 0 64px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-thumbnail {
+    min-height: 180px;
   }
 
   .hero-copy {

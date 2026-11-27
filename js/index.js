@@ -17,3 +17,21 @@ if (menuToggle && navigation) {
     }
   });
 }
+
+const projectsToggle = document.querySelector(".projects-toggle");
+const hiddenProjects = document.querySelectorAll(".project-card[hidden]");
+
+if (projectsToggle && hiddenProjects.length > 0) {
+  projectsToggle.addEventListener("click", () => {
+    const showAll = projectsToggle.getAttribute("aria-expanded") !== "true";
+
+    hiddenProjects.forEach((project) => {
+      project.hidden = !showAll;
+    });
+
+    projectsToggle.setAttribute("aria-expanded", String(showAll));
+    projectsToggle.textContent = showAll
+      ? "Näytä vähemmän"
+      : "Näytä kaikki projektit";
+  });
+}
