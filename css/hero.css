@@ -54,7 +54,7 @@ h1 {
   overflow: hidden;
   aspect-ratio: 3 / 2;
   border: 10px solid var(--surface);
-  border-radius: 12px;
+  border-radius: 2px;
   background: #111411;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
