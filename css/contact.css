@@ -82,12 +82,6 @@
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
-.contact-action:hover,
-.contact-action:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
-
 .contact-action strong {
   overflow-wrap: anywhere;
   font-size: 0.95rem;
@@ -143,8 +137,8 @@
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
-  opacity: 0.65;
   cursor: not-allowed;
+  transition: transform 180ms ease, border-color 180ms ease;
 }
 
 @media (min-width: 801px) {
@@ -220,7 +214,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-action {
+  .contact-action,
+  .social-link {
     transition: none;
   }
 }
