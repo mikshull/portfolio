@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/hero.css" />
     <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/contact.css" />
   </head>
   <body>
     <header class="site-header">
@@ -38,7 +39,13 @@
         </button>
 
         <nav class="main-nav" id="main-navigation" aria-label="Päänavigaatio">
-          <a class="nav-link active" href="#etusivu">Etusivu</a>
+          <a
+            class="nav-link active"
+            href="#etusivu"
+            aria-current="location"
+          >
+            Etusivu
+          </a>
           <a class="nav-link" href="#projektit">Projektit</a>
           <a class="nav-link" href="#yhteystiedot">Ota yhteyttä</a>
         </nav>
@@ -49,7 +56,7 @@
       <section class="hero" id="etusivu">
         <div class="hero-copy">
           <p class="eyebrow">Web-kehittäjä</p>
-          <h1>Title</h1>
+          <h1>title</h1>
           <p class="hero-description">
             Jotain tekstiä tähän, kunhan keksin, mitä. Tämä on vaan placeholder.
           </p>
@@ -158,6 +165,54 @@
         >
           Näytä kaikki projektit
         </button>
+      </section>
+
+      <section class="contact section-shell" id="yhteystiedot">
+        <div class="section-heading">
+          <h2>Ota yhteyttä</h2>
+        </div>
+
+        <article class="contact-card">
+          <img
+            class="contact-photo"
+            src="img/miko.jpg"
+            alt="Miko Sirkka"
+          />
+          <div class="contact-copy">
+            <p class="eyebrow">Yhteystiedot</p>
+            <h3>Miko Sirkka</h3>
+            <dl class="contact-details">
+              <div>
+                <dt>Ammatti</dt>
+                <dd>Web-kehittäjä</dd>
+              </div>
+            </dl>
+            <p class="contact-description">
+              Ota yhteyttä, jos haluat keskustella projektista tai yhteistyöstä.
+            </p>
+            <div class="contact-actions">
+              <a
+                class="contact-action"
+                href="tel:+358440407357"
+                data-copy="+358 44 040 7357"
+                data-copy-label="Puhelinnumero"
+              >
+                <span>Puhelin</span>
+                <strong>+358 44 040 7357</strong>
+              </a>
+              <a
+                class="contact-action"
+                href="mailto:mikosirkka@proton.me"
+                data-copy="mikosirkka@proton.me"
+                data-copy-label="Sähköposti"
+              >
+                <span>Sähköposti</span>
+                <strong>mikosirkka@proton.me</strong>
+              </a>
+            </div>
+            <p class="contact-feedback" aria-live="polite"></p>
+          </div>
+        </article>
       </section>
     </main>
 

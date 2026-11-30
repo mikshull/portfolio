@@ -1,0 +1,141 @@
+.contact {
+  padding: 20px 0 max(108px, calc(100vh - 680px));
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.contact-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  object-position: center 35%;
+  background: var(--surface-raised);
+}
+
+.contact-copy {
+  align-self: center;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.contact-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.contact-copy h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.contact-details {
+  margin: 24px 0 0;
+}
+
+.contact-details dt,
+.contact-action > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.contact-details dd {
+  margin: 5px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.contact-description {
+  margin: 20px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-action {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface-raised);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.contact-action:hover,
+.contact-action:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.contact-action strong {
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+
+.contact-feedback {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .contact-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .contact-photo {
+    min-height: 360px;
+  }
+
+  .contact-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact {
+    padding: 12px 0 72px;
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-photo {
+    height: min(76vw, 360px);
+    min-height: 0;
+    object-position: center 30%;
+  }
+
+  .contact-copy {
+    padding: 28px 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-action {
+    transition: none;
+  }
+}
