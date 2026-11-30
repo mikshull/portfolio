@@ -87,6 +87,10 @@
     padding: 28px 0 72px;
   }
 
+  .section-heading {
+    text-align: center;
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
     gap: 16px;
