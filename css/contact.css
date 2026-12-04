@@ -1,3 +1,4 @@
+
 .contact {
   padding: 20px 0 max(108px, calc(100vh - 680px));
   scroll-margin-top: calc(var(--header-height) + 24px);

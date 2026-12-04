@@ -1,3 +1,4 @@
+/* Responsive project grid, cards, and expand/collapse presentation. */
 .section-shell {
   width: min(1360px, calc(100% - 48px));
   margin: 0 auto;

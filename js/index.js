@@ -1,7 +1,9 @@
+// Coordinate the mobile menu, section navigation, project list, and contact actions.
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
 if (menuToggle && navigation) {
+  // Keep the menu's visible state and accessibility labels synchronized.
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -25,6 +27,7 @@ const navSections = navLinks
   .filter(Boolean);
 
 if (siteHeader && navLinks.length > 0 && navSections.length > 0) {
+  // Select the last section that crosses the activation line below the sticky header.
   const updateActiveNav = () => {
     const headerHeight = siteHeader.getBoundingClientRect().height;
     const activationLine = Math.max(
@@ -58,6 +61,7 @@ if (siteHeader && navLinks.length > 0 && navSections.length > 0) {
   let pendingNavigation = false;
   let scrollFrame;
 
+  // Respect each section's scroll margin so the sticky header does not cover it.
   const scrollToSection = (section) => {
     if (scrollFrame !== undefined) {
       window.cancelAnimationFrame(scrollFrame);
@@ -167,6 +171,7 @@ const projectsSection = projectsToggle?.closest(".projects");
 const hiddenProjects = document.querySelectorAll(".project-card[hidden]");
 
 if (projectsToggle && projectsSection && hiddenProjects.length > 0) {
+  // Reveal the remaining cards and keep the toggle's label and state in sync.
   projectsToggle.addEventListener("click", () => {
     const showAll = projectsToggle.getAttribute("aria-expanded") !== "true";
 
@@ -188,6 +193,7 @@ const mobileContactQuery = window.matchMedia("(max-width: 680px)");
 
 contactActions.forEach((action) => {
   action.addEventListener("click", async (event) => {
+    // Let phones open their native calling or email app; copy the value on desktop.
     if (mobileContactQuery.matches) {
       return;
     }
