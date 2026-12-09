@@ -136,6 +136,8 @@ a {
 .button:focus-visible,
 .contact-action:hover,
 .contact-action:focus-visible,
+.photo-thumbnail:hover,
+.photo-thumbnail:focus-visible,
 .social-link:hover,
 .social-link:focus-visible {
   transform: translateY(-2px);

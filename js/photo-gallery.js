@@ -1,0 +1,125 @@
+// Render and control the photography preview, modal gallery, and photo viewer.
+const photoGalleryMount = document.querySelector("[data-photo-gallery]");
+
+if (photoGalleryMount) {
+  const photos = [
+    { src: "img/gallery/20260602_193751.jpg", alt: "Valokuva 1" },
+    { src: "img/gallery/20261206_133433(2).jpg", alt: "Valokuva 2" },
+    { src: "img/photography/photo-3.jpg", alt: "Valokuva 3" },
+    { src: "img/photography/photo-4.jpg", alt: "Valokuva 4" },
+    { src: "img/photography/photo-5.jpg", alt: "Valokuva 5" },
+    { src: "img/photography/photo-6.jpg", alt: "Valokuva 6" },
+  ];
+
+  const hobbiesSection = photoGalleryMount.closest(".hobbies");
+  const photoGallery = document.createElement("dialog");
+  const photoViewer = document.createElement("dialog");
+  const photoViewerImage = document.createElement("img");
+  const photoMissingMessage = document.createElement("p");
+
+  photoGallery.className = "photo-gallery-dialog";
+  photoGallery.id = "photo-gallery-dialog";
+  photoGallery.setAttribute("aria-labelledby", "photo-gallery-title");
+
+  photoViewer.className = "photo-viewer-dialog";
+  photoViewer.setAttribute("aria-labelledby", "photo-viewer-title");
+
+  const createHeader = (title, titleId, closeLabel) => {
+    const header = document.createElement("div");
+    const heading = document.createElement("h3");
+    const closeButton = document.createElement("button");
+
+    header.className = "photo-dialog-header";
+    heading.textContent = title;
+    heading.id = titleId;
+    closeButton.className = "photo-dialog-close";
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", closeLabel);
+    closeButton.textContent = "\u00d7";
+    closeButton.addEventListener("click", () => {
+      closeButton.closest("dialog").close();
+    });
+
+    header.append(heading, closeButton);
+    return header;
+  };
+
+  const createThumbnail = (photo) => {
+    const thumbnail = document.createElement("button");
+    const image = document.createElement("img");
+
+    thumbnail.className = "photo-thumbnail";
+    thumbnail.type = "button";
+    thumbnail.dataset.photoSrc = photo.src;
+    thumbnail.dataset.placeholder = `Lisää ${photo.alt.toLowerCase()}`;
+    thumbnail.setAttribute("aria-label", `Avaa ${photo.alt.toLowerCase()}`);
+    image.src = photo.src;
+    image.alt = photo.alt;
+
+    image.addEventListener("error", () => {
+      thumbnail.classList.add("is-missing");
+    });
+    thumbnail.addEventListener("click", () => {
+      photoViewerImage.src = photo.src;
+      photoViewerImage.alt = photo.alt;
+      photoViewer.classList.remove("is-missing");
+      photoMissingMessage.hidden = true;
+      photoViewer.showModal();
+    });
+
+    thumbnail.append(image);
+    return thumbnail;
+  };
+
+  const previewGrid = document.createElement("div");
+  previewGrid.className = "photo-preview-grid";
+  previewGrid.setAttribute("aria-label", "Valokuvia");
+  photos.slice(0, 2).forEach((photo) => {
+    previewGrid.append(createThumbnail(photo));
+  });
+
+  const galleryButton = document.createElement("button");
+  galleryButton.className = "button button-secondary photo-gallery-open";
+  galleryButton.type = "button";
+  galleryButton.setAttribute("aria-haspopup", "dialog");
+  galleryButton.setAttribute("aria-controls", photoGallery.id);
+  galleryButton.textContent = "Näytä kaikki kuvat";
+  galleryButton.addEventListener("click", () => photoGallery.showModal());
+
+  photoGalleryMount.append(previewGrid, galleryButton);
+
+  const galleryGrid = document.createElement("div");
+  galleryGrid.className = "photo-gallery-grid";
+  photos.forEach((photo) => {
+    galleryGrid.append(createThumbnail(photo));
+  });
+  photoGallery.append(
+    createHeader("Valokuvaus", "photo-gallery-title", "Sulje kuvagalleria"),
+    galleryGrid,
+  );
+
+  photoViewer.append(
+    createHeader("Valokuva", "photo-viewer-title", "Sulje valokuva"),
+  );
+  photoViewerImage.className = "photo-viewer-image";
+  photoViewerImage.alt = "";
+  photoMissingMessage.className = "photo-missing-message";
+  photoMissingMessage.hidden = true;
+  photoViewerImage.addEventListener("error", () => {
+    photoViewer.classList.add("is-missing");
+    photoMissingMessage.textContent =
+      `Lisää kuva tiedostoon ${photoViewerImage.src.split("/").slice(-2).join("/")}.`;
+    photoMissingMessage.hidden = false;
+  });
+  photoViewer.append(photoViewerImage, photoMissingMessage);
+
+  [photoGallery, photoViewer].forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+
+  hobbiesSection.append(photoGallery, photoViewer);
+}
