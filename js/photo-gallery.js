@@ -3,12 +3,12 @@ const photoGalleryMount = document.querySelector("[data-photo-gallery]");
 
 if (photoGalleryMount) {
   const photos = [
-    { src: "img/gallery/20260602_193751.jpg", alt: "Valokuva 1" },
-    { src: "img/gallery/20261206_133433(2).jpg", alt: "Valokuva 2" },
-    { src: "img/photography/photo-3.jpg", alt: "Valokuva 3" },
-    { src: "img/photography/photo-4.jpg", alt: "Valokuva 4" },
-    { src: "img/photography/photo-5.jpg", alt: "Valokuva 5" },
-    { src: "img/photography/photo-6.jpg", alt: "Valokuva 6" },
+    { src: "img/gallery/20260602_193751.jpg", alt: "Valokuva 1", title: "Valokuva 1" },
+    { src: "img/gallery/20261206_133433(2).jpg", alt: "Valokuva 2", title: "Valokuva 2" },
+    { src: "img/gallery/20260307_215309.jpg", alt: "Valokuva 3", title: "Valokuva 3" },
+    { src: "img/gallery/20260930_080313.jpg", alt: "Valokuva 4", title: "Valokuva 4" },
+    { src: "img/gallery/IMG_1473.JPG", alt: "Valokuva 5", title: "Valokuva 5" },
+    { src: "img/gallery/IMG_1513.JPG", alt: "Valokuva 6", title: "Valokuva 6" },
   ];
 
   const hobbiesSection = photoGalleryMount.closest(".hobbies");
@@ -62,6 +62,7 @@ if (photoGalleryMount) {
     thumbnail.addEventListener("click", () => {
       photoViewerImage.src = photo.src;
       photoViewerImage.alt = photo.alt;
+      photoViewer.querySelector("#photo-viewer-title").textContent = photo.title;
       photoViewer.classList.remove("is-missing");
       photoMissingMessage.hidden = true;
       photoViewer.showModal();

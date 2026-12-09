@@ -11,6 +11,7 @@
 
 .hobbies {
   padding: 0 0 72px;
+  scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .section-heading {
