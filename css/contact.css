@@ -113,15 +113,15 @@
 }
 
 .social-icon--linkedin {
-  background-image: url("../img/social/linkedin.svg");
+  background-image: url("../img/icons/linkedin.png");
 }
 
 .social-icon--youtube {
-  background-image: url("../img/social/youtube.svg");
+  background-image: url("../img/icons/youtube.png");
 }
 
 .social-icon--bluesky {
-  background-image: url("../img/social/bluesky.svg");
+  background-image: url("../img/icons/instagram.png");
 }
 
 .social-link {

@@ -39,6 +39,27 @@
   background: var(--surface);
 }
 
+.project-card--link {
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.project-card--link:hover,
+.project-card--link:has(.project-card-link:focus-visible) {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.project-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+}
+
+.project-card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .project-card[hidden] {
   display: none;
 }
@@ -295,5 +316,11 @@
   .project-thumbnail {
     min-height: 180px;
     aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card--link {
+    transition: none;
   }
 }
