@@ -169,21 +169,67 @@ if (siteHeader && navLinks.length > 0 && navSections.length > 0) {
 const projectsToggle = document.querySelector(".projects-toggle");
 const projectsSection = projectsToggle?.closest(".projects");
 const hiddenProjects = document.querySelectorAll(".project-card[hidden]");
+const projectCards = [...(projectsSection?.querySelectorAll(".project-card") || [])];
 
 if (projectsToggle && projectsSection && hiddenProjects.length > 0) {
-  // Reveal the remaining cards and keep the toggle's label and state in sync.
-  projectsToggle.addEventListener("click", () => {
-    const showAll = projectsToggle.getAttribute("aria-expanded") !== "true";
+  let isCollapsing = false;
 
-    hiddenProjects.forEach((project) => {
-      project.hidden = !showAll;
-    });
-
-    projectsSection.classList.toggle("expanded", showAll);
-    projectsToggle.setAttribute("aria-expanded", String(showAll));
-    projectsToggle.textContent = showAll
+  const setToggleState = (isExpanded) => {
+    projectsToggle.setAttribute("aria-expanded", String(isExpanded));
+    projectsToggle.textContent = isExpanded
       ? "Näytä vähemmän"
       : "Näytä kaikki projektit";
+  };
+
+  const finishCollapse = (cardsToHide) => {
+    hiddenProjects.forEach((project) => {
+      project.hidden = true;
+    });
+    cardsToHide.forEach((project) => {
+      project.classList.remove("project-card--hiding");
+    });
+
+    projectsSection.classList.remove("expanded");
+    isCollapsing = false;
+    setToggleState(false);
+  };
+
+  projectsToggle.addEventListener("click", () => {
+    if (isCollapsing) {
+      return;
+    }
+
+    const showAll = projectsToggle.getAttribute("aria-expanded") !== "true";
+
+    if (showAll) {
+      hiddenProjects.forEach((project) => {
+        project.hidden = false;
+      });
+      projectsSection.classList.add("expanded");
+      setToggleState(true);
+      return;
+    }
+
+    const visibleCardCount = window.matchMedia("(max-width: 680px)").matches
+      ? 1
+      : window.matchMedia("(max-width: 1100px)").matches
+        ? 2
+        : 3;
+    const cardsToHide = projectCards.slice(visibleCardCount);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion) {
+      finishCollapse(cardsToHide);
+      return;
+    }
+
+    isCollapsing = true;
+    cardsToHide.forEach((project) => {
+      project.classList.add("project-card--hiding");
+    });
+    window.setTimeout(() => finishCollapse(cardsToHide), 300);
   });
 }
 

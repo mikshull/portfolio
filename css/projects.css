@@ -39,6 +39,29 @@
   background: var(--surface);
 }
 
+@keyframes project-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes project-card-hide {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.projects.expanded .project-card:nth-child(n + 4) {
+  animation: project-card-reveal 360ms ease-out;
+}
+
 .project-card--link {
   transition: transform 180ms ease, border-color 180ms ease;
 }
@@ -125,9 +148,23 @@
 }
 
 .photo-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  padding: 2px 0;
+  margin: -2px 0;
+}
+
+.photo-preview-track {
+  display: flex;
   gap: 12px;
+  transition: transform 500ms ease;
+}
+
+.photo-preview-track.is-resetting {
+  transition: none;
+}
+
+.photo-preview-track > .photo-thumbnail {
+  flex: 0 0 calc(50% - 6px);
 }
 
 .photo-gallery-mount {
@@ -151,6 +188,8 @@
 }
 
 .photo-thumbnail img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -261,6 +300,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .projects.expanded .project-card:nth-child(n + 3) {
+    animation: project-card-reveal 360ms ease-out;
+  }
+
   .projects:not(.expanded) .project-card:nth-child(3) {
     display: none;
   }
@@ -282,6 +325,10 @@
   .project-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .projects.expanded .project-card:nth-child(n + 2) {
+    animation: project-card-reveal 360ms ease-out;
   }
 
   .hobby-grid {
@@ -319,8 +366,26 @@
   }
 }
 
+.projects.expanded .project-card.project-card--hiding {
+  animation: project-card-hide 300ms ease-in forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .projects.expanded .project-card:nth-child(n + 4),
+  .projects.expanded .project-card:nth-child(n + 3),
+  .projects.expanded .project-card:nth-child(n + 2) {
+    animation: none;
+  }
+
+  .projects.expanded .project-card.project-card--hiding {
+    animation: none;
+  }
+
   .project-card--link {
+    transition: none;
+  }
+
+  .photo-preview-track {
     transition: none;
   }
 }

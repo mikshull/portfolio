@@ -59,6 +59,7 @@ if (photoGalleryMount) {
     image.addEventListener("error", () => {
       thumbnail.classList.add("is-missing");
     });
+
     thumbnail.addEventListener("click", () => {
       photoViewerImage.src = photo.src;
       photoViewerImage.alt = photo.alt;
@@ -75,9 +76,76 @@ if (photoGalleryMount) {
   const previewGrid = document.createElement("div");
   previewGrid.className = "photo-preview-grid";
   previewGrid.setAttribute("aria-label", "Valokuvia");
-  photos.slice(0, 2).forEach((photo) => {
-    previewGrid.append(createThumbnail(photo));
-  });
+  const previewTrack = document.createElement("div");
+  previewTrack.className = "photo-preview-track";
+
+  const carouselPhotos = [...photos, ...photos.slice(0, 2)];
+  const carouselItems = carouselPhotos.map(createThumbnail);
+  carouselItems.forEach((item) => previewTrack.append(item));
+  previewGrid.append(previewTrack);
+
+  const setActiveItems = (activeIndex) => {
+    carouselItems.forEach((item, index) => {
+      const isActive = index >= activeIndex && index < activeIndex + 2;
+      item.inert = !isActive;
+      item.setAttribute("aria-hidden", String(!isActive));
+    });
+  };
+  setActiveItems(0);
+
+  const resetCarousel = () => {
+    previewTrack.classList.add("is-resetting");
+    previewTrack.style.transform = "translateX(0)";
+    void previewTrack.offsetWidth;
+    previewTrack.classList.remove("is-resetting");
+    setActiveItems(0);
+  };
+
+  if (
+    photos.length > 2 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let currentSlideIndex = 0;
+    const getSlideStep = () => {
+      const slideWidth = carouselItems[0].getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(previewTrack).gap) || 0;
+      return slideWidth + gap;
+    };
+
+    const positionCarousel = () => {
+      previewTrack.classList.add("is-resetting");
+      previewTrack.style.transform =
+        `translateX(-${currentSlideIndex * getSlideStep()}px)`;
+      void previewTrack.offsetWidth;
+      previewTrack.classList.remove("is-resetting");
+    };
+
+    window.addEventListener("resize", positionCarousel);
+
+    window.setInterval(() => {
+      if (
+        document.hidden ||
+        photoGallery.open ||
+        photoViewer.open ||
+        previewGrid.matches(":hover") ||
+        previewGrid.contains(document.activeElement)
+      ) {
+        return;
+      }
+
+      currentSlideIndex += 1;
+      setActiveItems(currentSlideIndex);
+      previewTrack.style.transform =
+        `translateX(-${currentSlideIndex * getSlideStep()}px)`;
+
+      if (currentSlideIndex === photos.length) {
+        window.setTimeout(() => {
+          resetCarousel();
+          currentSlideIndex = 0;
+        }, 550);
+      }
+    }, 6000);
+  }
 
   const galleryButton = document.createElement("button");
   galleryButton.className = "button button-secondary photo-gallery-open";
